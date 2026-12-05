@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SA - GTA V Map</title>
+  <meta name="description" content="Интерактивная карта коллекций GTA V Enhanced с частями космического корабля, обрывками письма, трюковыми прыжками, полётами под мостами и скрытыми пакетами.">
+  <link rel="icon" type="image/png" href="save-analyzer-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="map.css">
+  <script src="gta-v.js" defer></script>
+  <script src="map-data.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body class="map-body">
+  <main class="map-page">
+    <section class="map-viewport" id="map-viewport" tabindex="0"
+             aria-label="Карта GTA V. Стрелки перемещают карту, плюс и минус меняют масштаб.">
+      <canvas id="map-canvas" aria-label="Карта Лос-Сантоса и округа Блэйн"></canvas>
+      <img id="map-image" src="gta-v-map.png" alt="" hidden>
+      <div id="map-pins"></div>
+    </section>
+    <aside class="map-overlays" aria-label="Боковое меню карты">
+      <div id="map-menu" class="map-menu">
+        <header class="map-header">
+          <p class="game">GTA V Enhanced</p>
+          <h1>Карта коллекций</h1>
+        </header>
+
+        <section class="map-display" aria-labelledby="map-display-title">
+          <h2 id="map-display-title">Отображение меток</h2>
+          <div class="map-display-content">
+            <div class="map-display-actions">
+              <button type="button" id="hide-all">СКРЫТЬ ВСЕ</button>
+              <button type="button" id="show-all">ПОКАЗАТЬ ВСЕ</button>
+              <button type="button" id="hide-completed" aria-pressed="false">СКРЫТЬ ВЫПОЛНЕННЫЕ</button>
+            </div>
+            <div id="map-categories" class="map-categories" role="group" aria-label="Категории меток"></div>
+          </div>
+        </section>
+      </div>
+      <button class="map-menu-toggle" id="toggle-map-menu" type="button" title="Скрыть меню"
+              aria-controls="map-menu" aria-expanded="true" aria-label="Скрыть меню">
+        <img src="icons/hide-menu-ic.png" alt="">
+      </button>
+    </aside>
+    <p id="map-error" class="map-error" role="status" hidden></p>
+  </main>
+</body>
+</html>

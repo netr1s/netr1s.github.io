@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save Analyzer</title>
+  <meta name="description" content="Анализатор сохранений GTA V Enhanced для ПК. Проверьте пройденные миссии, прогресс до 100% и найденные коллекции прямо в браузере.">
+  <link rel="icon" type="image/png" href="save-analyzer-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="gta-v.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-brand">
+        <span class="brand-mark"><img src="save-analyzer-icon.png" alt="" width="36" height="36"></span>
+        <h1>Save Analyzer</h1>
+      </div>
+      <nav class="site-navigation" aria-label="Основная навигация">
+        <button class="navigation-item" id="open-upload" type="button" aria-current="page">
+          <img src="icons/upload-ic.png" alt="" width="20" height="20">
+          Загрузка
+        </button>
+        <a class="navigation-item" href="games.html">
+          <img src="icons/gamepad-ic.png" alt="" width="20" height="20">
+          Игры
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="analyzer">
+    <input type="file" id="save-file" aria-label="Файл сохранения" hidden>
+    <section class="panel upload" id="upload" aria-labelledby="upload-title">
+      <h2 id="upload-title">Загрузка</h2>
+      <p class="upload-description">Проверьте миссии, коллекции и прогресс до 100% в GTA V Enhanced. Сохранение обрабатывается в браузере.</p>
+      <button class="choose" id="choose-save" type="button">
+        <strong>Выберите файл сохранения</strong>
+        <span>или перетащите его сюда</span>
+      </button>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="panel result" id="result" aria-labelledby="result-title" hidden>
+      <img class="save-poster" src="gta-v-poster.png" alt="" width="1600" height="333">
+      <h2 id="result-title" tabindex="-1">Информация о сохранении</h2>
+      <div class="save-overview">
+        <dl class="save-details">
+          <div><dt>Игра</dt><dd>GTA V Enhanced</dd></div>
+          <div><dt>Время загрузки</dt><dd id="loaded-at"></dd></div>
+          <div><dt>Миссия в слоте</dt><dd id="mission"></dd></div>
+        </dl>
+        <dl class="save-details">
+          <div><dt>Прогресс</dt><dd id="percentage"></dd></div>
+          <div><dt>Файл</dt><dd id="save-name"></dd></div>
+          <div id="saved-date"><dt>Дата в слоте</dt><dd id="date"></dd></div>
+        </dl>
+        <a class="map-link collection-map-link" href="map.html">
+          <img src="icons/map-ic.png" alt="" width="20" height="20">
+          Карта коллекций
+        </a>
+      </div>
+    </section>
+
+    <section class="panel" id="checklist-panel" aria-labelledby="checklist" hidden>
+      <h2 class="section-title" id="checklist">100% Чек-лист</h2>
+      <div id="required-checklists"></div>
+    </section>
+
+    <section class="panel" id="extra-panel" aria-labelledby="extra-title" hidden>
+      <h2 class="section-title" id="extra-title">Дополнительные занятия</h2>
+      <div id="extra-checklists"></div>
+    </section>
+
+    <section class="panel" id="director-panel" aria-labelledby="director-title" hidden>
+      <h2 class="section-title" id="director-title">Режим режиссёра</h2>
+      <div id="director-checklists"></div>
+    </section>
+
+    <section class="panel" id="collections-panel" aria-labelledby="collections" hidden>
+      <h2 class="section-title" id="collections">Коллекции и испытания</h2>
+      <dl class="collection-counts">
+        <div><dt>Части космического корабля</dt><dd data-count="spaceship"></dd></div>
+        <div><dt>Обрывки письма</dt><dd data-count="letters"></dd></div>
+        <div><dt>Трюковые прыжки</dt><dd data-count="stunt-jumps"></dd></div>
+        <div><dt>Полёты под мостами</dt><dd data-count="bridges"></dd></div>
+        <div><dt>Полёты на ноже</dt><dd data-count="knife-flights"></dd></div>
+        <div><dt>Скрытые пакеты</dt><dd>15 (не отслеживаются)</dd></div>
+      </dl>
+    </section>
+
+    <template id="checklist-template">
+      <details class="activity-panel">
+        <summary><span class="activity-title"></span> <span class="activity-count"></span></summary>
+        <p class="activity-unavailable" hidden>В этом сейве не удалось проверить статусы отдельных пунктов.</p>
+        <div class="activity-content" hidden>
+          <p class="activity-note" hidden></p>
+          <ul class="activity-list" role="list"></ul>
+        </div>
+      </details>
+    </template>
+  </main>
+  <section class="map-view" id="map-view" aria-label="Карта коллекций" hidden>
+    <iframe id="map-frame" title="Карта коллекций GTA V Enhanced"></iframe>
+    <button id="back-from-map" type="button">Назад</button>
+  </section>
+</body>
+</html>
